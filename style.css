@@ -1,0 +1,299 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#1E1E1E;
+  color:#F5EFE6;
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  width:100%;
+  padding:20px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+
+  background:rgba(0,0,0,0.3);
+  backdrop-filter:blur(10px);
+}
+
+nav h1{
+  color:#C49A6C;
+  font-size:35px;
+  font-family:'Playfair Display',serif;
+}
+
+nav ul{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+nav a{
+  color:#fff;
+  text-decoration:none;
+  transition:0.3s;
+  position:relative;
+}
+
+nav a::after{
+  content:'';
+  width:0%;
+  height:2px;
+  background:#C49A6C;
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  transition:0.4s;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+nav a:hover{
+  color:#C49A6C;
+}
+
+/* HERO */
+
+.hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1600')
+  center/cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+}
+
+.overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:700px;
+  animation:fadeUp 1.5s ease;
+}
+
+.hero h2{
+  font-size:75px;
+  margin-bottom:20px;
+  font-family:'Playfair Display',serif;
+}
+
+.hero p{
+  font-size:20px;
+  margin-bottom:30px;
+}
+
+button{
+  padding:15px 40px;
+  border:none;
+  border-radius:40px;
+  background:#C49A6C;
+  color:#fff;
+  cursor:pointer;
+  transition:0.4s;
+  font-size:16px;
+}
+
+button:hover{
+  background:#6F4E37;
+  transform:scale(1.08);
+  box-shadow:0 0 25px rgba(196,154,108,0.7);
+}
+
+/* MENU */
+
+.menu{
+  padding:100px 10%;
+  text-align:center;
+}
+
+.menu h2{
+  font-size:50px;
+  margin-bottom:60px;
+  color:#C49A6C;
+}
+
+.menu-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:#2A2A2A;
+  border-radius:20px;
+  overflow:hidden;
+  transition:0.5s;
+  cursor:pointer;
+}
+
+.card:hover{
+  transform:translateY(-15px) scale(1.03);
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+.card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.card h3{
+  margin-top:20px;
+  font-size:28px;
+}
+
+.card p{
+  padding:15px;
+}
+
+.card span{
+  display:block;
+  margin-bottom:20px;
+  color:#C49A6C;
+  font-size:20px;
+}
+
+/* ABOUT */
+
+.about{
+  padding:100px 10%;
+  background:#2A2A2A;
+  text-align:center;
+}
+
+.about h2{
+  font-size:50px;
+  margin-bottom:20px;
+  color:#C49A6C;
+}
+
+.about p{
+  max-width:700px;
+  margin:auto;
+  line-height:2;
+}
+
+/* GALLERY */
+
+.gallery{
+  padding:100px 10%;
+  text-align:center;
+}
+
+.gallery h2{
+  font-size:50px;
+  margin-bottom:50px;
+  color:#C49A6C;
+}
+
+.gallery-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:20px;
+}
+
+.gallery img{
+  width:100%;
+  height:350px;
+  object-fit:cover;
+  border-radius:20px;
+  transition:0.5s;
+}
+
+.gallery img:hover{
+  transform:scale(1.08) rotate(1deg);
+  filter:brightness(1.1);
+}
+
+/* CONTACT */
+
+.contact{
+  padding:100px 10%;
+  background:#2A2A2A;
+  text-align:center;
+}
+
+.contact h2{
+  font-size:50px;
+  margin-bottom:30px;
+  color:#C49A6C;
+}
+
+.contact p{
+  margin:15px 0;
+}
+
+/* FOOTER */
+
+footer{
+  padding:30px;
+  text-align:center;
+  background:#111;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp{
+
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+  nav{
+    flex-direction:column;
+    gap:20px;
+  }
+
+  nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .hero h2{
+    font-size:45px;
+  }
+
+  .menu h2,
+  .about h2,
+  .gallery h2,
+  .contact h2{
+    font-size:38px;
+  }
+
+}
